@@ -1,4 +1,4 @@
-# AI 기반 스마트 분리수거 쓰레기통
+# 머신러닝 기반 스마트 분리수거 쓰레기통
 
 **AI-Powered Smart Waste Sorting Bin**
 
@@ -86,7 +86,92 @@
 | --------------------- | ------- | ------ |
 | Base Link             | 쓰레기통 본체 | 고정     |
 | Rotating Gate Link    | 입구 개폐   | Z-axis |
-| Rotating Divider Link |할 구성
+| Rotating Divider Link | 분류판 회전  | Y-axis |
+
+* 총 자유도(DoF): **2**
+* 관절 타입: **Revolute – Revolute**
+
+---
+
+## AI 모델 정보
+
+* 모델: **EfficientNet-B3**
+* Framework: **PyTorch**
+* 입력 크기: `224 × 224`
+* 출력 클래스:
+
+  ```
+  ['background', 'glass', 'metal', 'plastic', 'trash']
+  ```
+
+### 데이터셋 분할
+
+```
+Train : 90%
+Val   : 5%
+Test  : 5%
+```
+
+---
+
+## 프로젝트 구조
+
+```
+Smart-Waste-Bin
+├── data
+│   ├── train/
+│   ├── val/
+│   └── test/
+├── model
+│   └── efficientnet_b3_waste_classifier.pth
+├── arduino
+│   └── smart_bin.ino
+├── python
+│   └── trash_bin_project_arduino.py
+├── README.md
+```
+
+---
+
+## 실행 방법
+
+### OpenCR 업로드
+
+### Arduino 업로드
+
+```bash
+arduino/smart_bin.ino
+```
+
+### 2️Python 실행
+
+```bash
+python3 trash_bin_project_arduino.py
+```
+
+> Arduino IDE의 Serial Monitor는 반드시 닫고 실행
+
+---
+
+## 데모 (Demo)
+
+* 쓰레기 투입 → AI 분류 → 자동 배출
+* FULL 상태 시 LCD + 부저 알림
+* 분류판 자동 복귀
+
+
+---
+
+## 개선 및 확장 아이디어
+
+* 웹 대시보드로 상태 모니터링
+* 모바일 앱 연동
+* 분류 클래스 추가 (종이, 음식물 등)
+* FULL 감지 안정화(거리 필터링)
+
+---
+
+## 역할 구성
 
 | 역할                 | 담당            |
 | ------------------ | ------------- |
